@@ -62,11 +62,7 @@ open class MainActivity : ComponentActivity() {
         runtime = GeckoRuntime.getDefault(this)
         runtime.settings.preferredColorScheme = GeckoRuntimeSettings.COLOR_SCHEME_DARK
 
-        session = GeckoSession(privateSessionSettings()).apply {
-            navigationDelegate = newSessionDelegate
-            promptDelegate = popupPromptDelegate
-        }
-        session.open(runtime)
+        session = openMainSession()
         geckoView.setSession(session)
 
         runtime.webExtensionController
@@ -119,6 +115,27 @@ open class MainActivity : ComponentActivity() {
 
     private fun privateSessionSettings() =
         GeckoSessionSettings.Builder().usePrivateMode(true).build()
+
+    private fun openMainSession() = GeckoSession(privateSessionSettings()).apply {
+        navigationDelegate = newSessionDelegate
+        promptDelegate = popupPromptDelegate
+        contentDelegate = mainContentDelegate
+        open(runtime)
+    }
+
+    private val mainContentDelegate = object : GeckoSession.ContentDelegate {
+        override fun onKill(session: GeckoSession) = restartSignIn()
+        override fun onCrash(session: GeckoSession) = restartSignIn()
+    }
+
+    private fun restartSignIn() {
+        popupSession?.close()
+        popupSession = null
+        session = openMainSession()
+        geckoView.setSession(session)
+        val token = pendingToken
+        if (token == null) session.loadUri(HELPER_URL) else showTokenPage(token)
+    }
 
     private val messageDelegate = object : WebExtension.MessageDelegate {
         override fun onMessage(
@@ -205,6 +222,8 @@ open class MainActivity : ComponentActivity() {
             popupSession = popup
             popup.contentDelegate = object : GeckoSession.ContentDelegate {
                 override fun onCloseRequest(session: GeckoSession) = closePopup()
+                override fun onKill(session: GeckoSession) = closePopup()
+                override fun onCrash(session: GeckoSession) = closePopup()
             }
             geckoView.setSession(popup)
             return GeckoResult.fromValue(popup)
@@ -212,7 +231,7 @@ open class MainActivity : ComponentActivity() {
     }
 
     private fun closePopup() {
-        geckoView.setSession(session)
+        if (session.isOpen) geckoView.setSession(session)
         popupSession?.close()
         popupSession = null
     }
