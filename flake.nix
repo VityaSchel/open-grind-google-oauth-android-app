@@ -30,7 +30,7 @@
             };
           };
 
-          androidPlatformVersion = "36";
+          androidPlatformVersion = "37.2";
           androidBuildToolsVersion = "36.0.0";
 
           androidComposition = pkgs.androidenv.composeAndroidPackages {

@@ -57,7 +57,9 @@ val keystoreProperties = System.getenv("GRINDR_OAUTH_KEYSTORE_PROPERTIES")
 android {
     namespace = "org.opengrind.google_oauth"
     compileSdk {
-        version = release(36)
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
     buildToolsVersion = "36.0.0"
 

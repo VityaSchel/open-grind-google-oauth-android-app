@@ -1,8 +1,9 @@
 [versions]
 agp = "9.2.1"
+kotlin = "2.4.21"
 coreKtx = "1.10.1"
 activityKtx = "1.8.0"
-geckoview = "152.0.20260629141727"
+geckoview = "162.0.20261204170453"
 junit = "4.13.2"
 
 [libraries]
@@ -13,3 +14,4 @@ junit = { group = "junit", name = "junit", version.ref = "junit" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

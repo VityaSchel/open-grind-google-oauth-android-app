@@ -42,7 +42,7 @@ nix run .#build-android
 Prerequisites:
 
 - JDK 17
-- Android SDK: platform 36 and build-tools 36.0.0
+- Android SDK: platform 37.2 and build-tools 36.0.0
 
 `./gradlew` pins Gradle 9.4.1, so you don't need Gradle installed.
 
