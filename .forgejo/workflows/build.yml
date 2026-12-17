@@ -7,7 +7,7 @@ on:
         description: builders to compare
         type: choice
         default: all
-        options: [all, cherry, vultr, hetzner]
+        options: [all, cherry, vultr, hetzner, digitalocean]
 
 concurrency:
   group: grindr-google-oauth-build
