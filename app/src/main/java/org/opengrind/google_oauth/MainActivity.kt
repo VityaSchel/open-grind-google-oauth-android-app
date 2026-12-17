@@ -74,7 +74,7 @@ open class MainActivity : ComponentActivity() {
                     .setAllowedInPrivateBrowsing(installed!!, true)
             }
             .accept({
-                session.loadUri(HELPER_URL)
+                loadStartPage()
             }, { e ->
                 Log.e(TAG, "extension install failed", e)
             })
@@ -134,7 +134,16 @@ open class MainActivity : ComponentActivity() {
         session = openMainSession()
         geckoView.setSession(session)
         val token = pendingToken
-        if (token == null) session.loadUri(HELPER_URL) else showTokenPage(token)
+        if (token == null) loadStartPage() else showTokenPage(token)
+    }
+
+    private fun loadStartPage() {
+        val base = extension?.metaData?.baseUrl
+        if (base == null) {
+            Log.e(TAG, "sign-in extension not ready")
+            return
+        }
+        session.loadUri(base + START_PAGE)
     }
 
     private val messageDelegate = object : WebExtension.MessageDelegate {
@@ -241,7 +250,7 @@ open class MainActivity : ComponentActivity() {
         const val RESULT_REFUSED = Activity.RESULT_FIRST_USER
 
         private const val TAG = "grindr-oauth"
-        private const val HELPER_URL = "https://web.grindr.com/"
+        private const val START_PAGE = "shared/start.html"
         private const val NATIVE_APP = "grindr_google_oauth"
         private const val EXTENSION_ID = "grindr-google-oauth-webextension@opengrind.org"
         private const val EXTENSION_URL = "resource://android/assets/grindr-google-oauth/"
