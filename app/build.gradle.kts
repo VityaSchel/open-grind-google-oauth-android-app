@@ -67,8 +67,8 @@ android {
         applicationId = "org.opengrind.google_oauth"
         minSdk = 28
         targetSdk = 36
-        versionCode = 1003001
-        versionName = "1.3.1"
+        versionCode = 1004000
+        versionName = "1.4.0"
     }
 
     signingConfigs {
