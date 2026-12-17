@@ -7,7 +7,7 @@ on:
         description: builders to compare
         type: choice
         default: all
-        options: [all, cherry, vultr, hetzner, digitalocean]
+        options: [all, digitalocean, vultr, hetzner, cherry]
 
 concurrency:
   group: grindr-google-oauth-build
@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       matrix:
         provider: >-
-          ${{ fromJson(inputs.providers == 'all' && '["cherry","vultr","hetzner"]'
+          ${{ fromJson(inputs.providers == 'all' && '["digitalocean","vultr","hetzner"]'
           || format('["{0}"]', inputs.providers)) }}
     runs-on: ["debian", "4c8g", "${{ matrix.provider }}"]
     timeout-minutes: 60
